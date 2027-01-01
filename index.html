@@ -1,768 +1,721 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070910">
-<title>Legendary Treasure | Happy New Year 2027</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Harsh Gupta</title>
+  <style>
+    :root {
+      --bg-top: #040713;
+      --bg-mid: #0d1a38;
+      --bg-low: #1b2f58;
+      --panel: rgba(11, 16, 28, 0.88);
+      --border-dark: #05070d;
+      --border-light: #64748b;
+      --gold: #fde047;
+      --emerald: #4ade80;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box}
+    body {
+      min-height: 100vh;
+      font-family: "Courier New", Courier, monospace;
+      background: linear-gradient(to bottom, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-low) 84%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px 76px;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-body{
-  background:#070910;
-  color:white;
-  font-family:'Outfit',sans-serif;
-  overflow-x:hidden;
-}
+    body.quake {
+      animation: quake 0.24s ease;
+    }
 
-#scene{
-  position:fixed;
-  inset:0;
-  z-index:0;
-}
+    @keyframes quake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 2px); }
+      50% { transform: translate(3px, -2px); }
+      75% { transform: translate(-2px, -1px); }
+    }
 
-#scene canvas{
-  display:block;
-  width:100%;
-  height:100%;
-}
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-.overlay{
-  position:fixed;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(0,0,0,.4) 100%),
-    linear-gradient(180deg,rgba(5,8,17,.45),transparent 35%,rgba(5,8,17,.75));
-}
+    .ground {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46px;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #4d331d 0 32px,
+          #3d2715 32px 64px
+        );
+      border-top: 14px solid #4e9a36;
+      box-shadow:
+        inset 0 12px 0 #6ec649,
+        inset 0 18px 0 rgba(255, 255, 255, 0.16);
+    }
 
-header{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  padding:28px 35px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:5;
-}
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      background: #181a20;
+      border: 3px solid var(--border-dark);
+      box-shadow: inset 0 0 0 2px #52525b, 0 8px 0 rgba(0, 0, 0, 0.45);
+      padding: 9px 16px;
+      z-index: 30;
+      transition: transform 0.3s ease;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
 
-.logo{
-  font-family:'Cinzel',serif;
-  font-size:14px;
-  letter-spacing:3px;
-  color:#e9c477;
-}
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
 
-.status{
-  font-size:10px;
-  letter-spacing:2px;
-  color:#8cbd9b;
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
+    .toast strong {
+      display: block;
+      color: var(--gold);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
 
-.dot{
-  width:7px;height:7px;
-  border-radius:50%;
-  background:#68ed9b;
-  box-shadow:0 0 12px #68ed9b;
-}
+    .card {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 510px;
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 4px solid var(--border-dark);
+      box-shadow:
+        inset 0 0 0 3px var(--border-light),
+        0 0 45px rgba(56, 189, 248, 0.14),
+        0 16px 0 rgba(0, 0, 0, 0.58);
+      padding: 24px 20px;
+      text-align: center;
+    }
 
-main{
-  position:relative;
-  z-index:3;
-  min-height:100svh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  pointer-events:none;
-}
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
 
-.content{
-  width:100%;
-  padding:100px 20px 35px;
-  pointer-events:none;
-}
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-.eyebrow{
-  font-size:10px;
-  letter-spacing:6px;
-  color:#e9c477;
-  text-transform:uppercase;
-  margin-bottom:15px;
-  text-shadow:0 0 15px #b98a3b;
-}
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 9px;
+      border: 2px solid var(--border-dark);
+      background: #1e293b;
+      color: var(--gold);
+    }
 
-h1{
-  font-family:'Cinzel',serif;
-  font-size:clamp(30px,6vw,65px);
-  line-height:1.15;
-  font-weight:700;
-  color:#fff4d5;
-  text-shadow:0 3px 30px rgba(255,193,82,.25);
-}
+    .badge.ok {
+      background: #14532d;
+      color: #bbf7d0;
+    }
 
-.year{
-  font-family:'Cinzel',serif;
-  font-size:clamp(65px,13vw,125px);
-  font-weight:800;
-  line-height:1.15;
-  background:linear-gradient(180deg,#fff5c7,#f9c65c 50%,#a76b1f);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 22px rgba(255,183,55,.28));
-}
+    .sound-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 2px solid var(--border-dark);
+      background: #334155;
+      color: #fff;
+      cursor: pointer;
+    }
 
-.description{
-  color:#c0c3d0;
-  font-size:14px;
-  letter-spacing:2px;
-  margin-top:10px;
-}
+    .chest-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0 6px;
+    }
 
-.chest-space{
-  height:clamp(210px,34vh,340px);
-  width:100%;
-  max-width:700px;
-  margin:auto;
-  pointer-events:auto;
-  touch-action:pan-y;
-}
+    .chest-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 18px 24px 10px;
+      position: relative;
+      perspective: 900px;
+    }
 
-.controls{
-  margin-top:5px;
-  pointer-events:auto;
-}
+    .chest-shadow {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 28px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 74%);
+    }
 
-.open-button{
-  padding:16px 35px;
-  border:1px solid #e5b956;
-  background:linear-gradient(135deg,#9a671f,#f2cf77,#9a671f);
-  color:#211408;
-  font-family:'Cinzel',serif;
-  font-weight:800;
-  font-size:12px;
-  letter-spacing:2px;
-  border-radius:5px;
-  cursor:pointer;
-  box-shadow:0 0 25px rgba(241,185,79,.22),inset 0 1px 0 #fff4bc;
-  transition:.3s;
-}
+    .chest-3d {
+      width: 184px;
+      height: 138px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-12deg) rotateY(-18deg);
+      transition: transform 0.35s ease;
+    }
 
-.open-button:hover{
-  transform:translateY(-3px);
-  box-shadow:0 0 40px rgba(255,199,89,.5);
-}
+    .chest-btn:hover .chest-3d {
+      transform: rotateX(-16deg) rotateY(-10deg) translateY(-4px);
+    }
 
-.open-button:disabled{
-  opacity:.6;
-  cursor:default;
-}
+    .chest-3d.shake {
+      animation: shake3d 0.44s ease;
+    }
 
-.hint{
-  color:#aaa9a5;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:15px;
-}
+    @keyframes shake3d {
+      0%, 100% { transform: rotateX(-12deg) rotateY(-18deg); }
+      20% { transform: rotateX(-15deg) rotateY(-25deg) translateX(-4px); }
+      45% { transform: rotateX(-10deg) rotateY(-10deg) translateX(4px); }
+      70% { transform: rotateX(-14deg) rotateY(-21deg) translateX(-2px); }
+    }
 
-.greeting{
-  display:none;
-  max-width:450px;
-  margin:22px auto 0;
-  padding:20px;
-  background:rgba(15,17,25,.9);
-  border:1px solid rgba(236,188,94,.5);
-  border-radius:12px;
-  box-shadow:0 0 35px rgba(255,180,48,.12);
-  animation:appear .8s ease;
-}
+    .face {
+      position: absolute;
+      border: 3px solid #160c05;
+      backface-visibility: hidden;
+    }
 
-.greeting.show{display:block}
+    .base-front {
+      width: 184px;
+      height: 82px;
+      bottom: 0;
+      left: 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #9f5921 0 18px,
+          #5c300d 18px 20px,
+          #8b4b19 20px 40px,
+          #5c300d 40px 42px,
+          #7b4114 42px 82px
+        );
+      z-index: 2;
+    }
 
-.greeting h2{
-  font-family:'Cinzel',serif;
-  color:#ffda85;
-  font-size:22px;
-  margin-bottom:10px;
-}
+    .base-side {
+      width: 68px;
+      height: 82px;
+      bottom: 0;
+      right: -68px;
+      transform-origin: left center;
+      transform: rotateY(90deg);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #7a4115 0 18px,
+          #462308 18px 20px,
+          #66350f 20px 40px,
+          #462308 40px 42px,
+          #5a2e0c 42px 82px
+        );
+    }
 
-.greeting p{
-  color:#ded6c5;
-  font-size:13px;
-  line-height:1.9;
-}
+    .iron-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      background: linear-gradient(to right, #64748b, #334155, #1e293b);
+      border-left: 2px solid #0f172a;
+      border-right: 2px solid #0f172a;
+    }
 
-footer{
-  position:relative;
-  z-index:4;
-  text-align:center;
-  padding:15px 10px 25px;
-  color:#858593;
-  font-size:10px;
-  letter-spacing:2px;
-}
+    .iron-v.l { left: 20px; }
+    .iron-v.r { right: 20px; }
 
-footer a{
-  color:#e9c477;
-  text-decoration:none;
-}
+    .lock-3d {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 40px;
+      background: linear-gradient(to bottom, #fef08a, #eab308 65%, #a16207);
+      border: 3px solid #1c1917;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
 
-@keyframes appear{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
+    .lock-3d::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 13px;
+      background: #1c1917;
+    }
 
-@media(max-width:600px){
-  header{padding:20px 16px}
-  .logo{font-size:10px;letter-spacing:2px}
-  .status{font-size:8px;letter-spacing:1px}
-  .content{padding-top:100px}
-  .description{font-size:11px;letter-spacing:1px}
-  .open-button{padding:15px 23px;font-size:10px}
-  .chest-space{height:245px}
-}
+    .lid-pivot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 184px;
+      height: 56px;
+      transform-style: preserve-3d;
+      transform-origin: center bottom;
+      transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.25);
+      z-index: 4;
+    }
 
-@media(max-height:650px){
-  .content{padding-top:85px}
-  .chest-space{height:190px}
-}
-</style>
+    .lid-front {
+      width: 184px;
+      height: 56px;
+      top: 0;
+      left: 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #c67736 0 16px,
+          #6b3811 16px 18px,
+          #a95f24 18px 36px,
+          #6b3811 36px 38px,
+          #8f4d1a 38px 56px
+        );
+    }
+
+    .lid-top {
+      width: 184px;
+      height: 68px;
+      top: -68px;
+      left: 0;
+      transform-origin: bottom center;
+      transform: rotateX(90deg);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #b86a2d 0 22px,
+          #5c300d 22px 24px,
+          #d17e3d 24px 48px
+        );
+    }
+
+    .lid-side {
+      width: 68px;
+      height: 56px;
+      top: 0;
+      right: -68px;
+      transform-origin: left center;
+      transform: rotateY(90deg);
+      background: linear-gradient(to bottom, #924f1b, #5a2e0c);
+    }
+
+    .inner-light {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 42px;
+      height: 36px;
+      background: radial-gradient(circle, #ffffff 0%, #fde047 38%, #f59e0b 72%, transparent 100%);
+      filter: blur(5px);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .chest-3d.open .lid-pivot { transform: rotateX(108deg) translateY(-6px); }
+    .chest-3d.open .lock-3d { transform: translateX(-50%) translateY(-18px) scale(0.8); opacity: 0; }
+    .chest-3d.open .inner-light { opacity: 1; }
+
+    .loot-item {
+      position: absolute;
+      left: 50%;
+      top: 40px;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #090b10;
+      opacity: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .loot-item.gold { background: #facc15; }
+    .loot-item.diamond { background: #38bdf8; transform: rotate(45deg); }
+    .loot-item.emerald { background: #4ade80; }
+
+    .chest-3d.open .loot-item:nth-child(1) { animation: lootPop1 0.85s ease-out forwards; }
+    .chest-3d.open .loot-item:nth-child(2) { animation: lootPop2 0.9s ease-out forwards; }
+    .chest-3d.open .loot-item:nth-child(3) { animation: lootPop3 0.88s ease-out forwards; }
+
+    @keyframes lootPop1 {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+      65% { opacity: 1; transform: translate(-115px, -88px) rotate(-28deg) scale(1.1); }
+      100% { opacity: 0; transform: translate(-135px, -40px) rotate(-45deg) scale(0.8); }
+    }
+    @keyframes lootPop2 {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.6) rotate(45deg); }
+      65% { opacity: 1; transform: translate(0, -118px) scale(1.2) rotate(45deg); }
+      100% { opacity: 0; transform: translate(6px, -68px) scale(0.8) rotate(45deg); }
+    }
+    @keyframes lootPop3 {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+      65% { opacity: 1; transform: translate(115px, -86px) rotate(32deg) scale(1.1); }
+      100% { opacity: 0; transform: translate(136px, -38px) rotate(48deg) scale(0.8); }
+    }
+
+    .hint { font-size: 13.5px; color: var(--muted); }
+
+    .xp-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 12px;
+      background: #1e293b;
+      border: 2px solid var(--border-dark);
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      width: 25%;
+      height: 100%;
+      background: linear-gradient(to right, #22c55e, #86efac);
+      transition: width 0.55s ease;
+    }
+
+    .greeting { display: none; animation: fadeUp 0.45s ease; }
+    .greeting.show { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(25px, 6.2vw, 37px);
+      line-height: 1.16;
+      color: var(--gold);
+      text-shadow: 0 3px 0 #b45309, 3px 4px 0 var(--border-dark);
+      margin-bottom: 10px;
+    }
+
+    .by { font-size: 14.5px; font-weight: 700; color: var(--emerald); margin-bottom: 14px; }
+
+    .wish {
+      background: rgba(2, 6, 23, 0.65);
+      border: 2px solid #334155;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      background: #475569;
+      border: 3px solid var(--border-dark);
+      box-shadow: inset 0 3px 0 #94a3b8, inset 0 -3px 0 #1e293b;
+      padding: 11px 10px;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: translateY(2px); }
+
+    .btn.primary {
+      grid-column: 1 / -1;
+      background: #16a34a;
+      box-shadow: inset 0 3px 0 #86efac, inset 0 -3px 0 #14532d;
+      font-size: 14.5px;
+    }
+
+    .btn.celebrate {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #ea580c, #eab308);
+      color: #090b10;
+      box-shadow: inset 0 3px 0 #fef08a, inset 0 -3px 0 #7c2d12;
+      font-size: 14.5px;
+    }
+
+    .social { border-top: 2px solid #334155; padding-top: 16px; }
+    .social p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .social-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+    .ig-link {
+      text-decoration: none;
+      color: #fef08a;
+      background: #1e1b4b;
+      border: 2px solid #f59e0b;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      background: #f59e0b;
+      color: #090b10;
+      border: 2px solid var(--border-dark);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
-
 <body>
+  <canvas id="sky"></canvas>
+  <div class="ground"></div>
 
-<div id="scene"></div>
-<div class="overlay"></div>
-
-<header>
-  <div class="logo">✦ LEGENDARY TREASURE ✦</div>
-  <div class="status"><span class="dot"></span> ENCHANTED CHEST</div>
-</header>
-
-<main>
-<section class="content">
-
-  <div class="eyebrow">A magical beginning awaits</div>
-
-  <h1>HAPPY NEW YEAR</h1>
-  <div class="year">2027</div>
-
-  <p class="description">
-    YOUR NEXT ADVENTURE STARTS HERE
-  </p>
-
-  <div class="chest-space" id="chestSpace"></div>
-
-  <div class="controls">
-    <button class="open-button" id="openBtn">
-      ✦ OPEN LEGENDARY CHEST ✦
-    </button>
-    <p class="hint" id="hint">DRAG TO ROTATE · SCROLL TO ZOOM</p>
+  <div class="toast" id="toast">
+    <strong>Achievement Unlocked</strong>
+    <span id="toastText">3D Loot Chest Opened</span>
   </div>
 
-  <div class="greeting" id="greeting">
-    <h2>✨ YOU UNLOCKED 2027 ✨</h2>
-    <p>
-      A brand new year, a brand new adventure.<br>
-      May your days be filled with happiness,
-      success and unforgettable memories.<br><br>
-      Keep building your dreams, one block at a time.<br>
-      <strong style="color:#ffd77f">HAPPY NEW YEAR 2027!</strong>
-    </p>
-  </div>
-
-</section>
-</main>
-
-<footer>
-  CRAFTED BY HARSH GUPTA
-  <br><br>
-  <a href="https://www.instagram.com/UNKNOWN25022010/"
-     target="_blank" rel="noopener noreferrer">
-     INSTAGRAM ↗
-  </a>
-  <br><br>
-  © 2027 · A NEW LEGEND BEGINS
-</footer>
-
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-import { OrbitControls } from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x080a12);
-scene.fog = new THREE.FogExp2(0x080a12,0.035);
-
-const camera = new THREE.PerspectiveCamera(
-  38,window.innerWidth/window.innerHeight,0.1,100
-);
-camera.position.set(6,4.2,8);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias:true,
-  alpha:false
-});
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.25;
-document.getElementById('scene').appendChild(renderer.domElement);
-
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=.06;
-controls.enablePan=false;
-controls.minDistance=5;
-controls.maxDistance=13;
-controls.maxPolarAngle=Math.PI*.48;
-controls.target.set(0,1,0);
-controls.autoRotate=true;
-controls.autoRotateSpeed=.65;
-
-// LIGHTING
-
-scene.add(new THREE.AmbientLight(0xffffff,.8));
-
-const goldLight=new THREE.PointLight(0xffc45e,80,14);
-goldLight.position.set(0,4,3);
-scene.add(goldLight);
-
-const blueLight=new THREE.PointLight(0x496cff,45,15);
-blueLight.position.set(-5,3,-3);
-scene.add(blueLight);
-
-const topLight=new THREE.DirectionalLight(0xffe5b1,3);
-topLight.position.set(4,8,5);
-topLight.castShadow=true;
-topLight.shadow.mapSize.set(2048,2048);
-scene.add(topLight);
-
-// MATERIALS
-
-function material(color,metalness=0,roughness=.5,emissive=0x000000){
-  return new THREE.MeshStandardMaterial({
-    color,metalness,roughness,emissive,
-    emissiveIntensity:emissive?0.5:0
-  });
-}
-
-const wood=material(0x67371c,.12,.65);
-const woodDark=material(0x352014,.1,.6);
-const woodLight=material(0x95552a,.15,.5);
-const gold=material(0xe7a936,.85,.23,0x422000);
-const brightGold=material(0xffd66e,.8,.18,0x805000);
-const black=material(0x17151a,.6,.3);
-const emerald=material(0x00e49a,.45,.18,0x00a35b);
-const crystal=material(0x6ceaff,.35,.12,0x19aaff);
-
-// HELPERS
-
-function box(parent,x,y,z,sx,sy,sz,mat){
-  const mesh=new THREE.Mesh(
-    new THREE.BoxGeometry(sx,sy,sz),mat
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
-  parent.add(mesh);
-  return mesh;
-}
-
-function sphere(parent,x,y,z,r,mat){
-  const mesh=new THREE.Mesh(
-    new THREE.SphereGeometry(r,20,16),mat
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  parent.add(mesh);
-  return mesh;
-}
-
-function gem(parent,x,y,z){
-  const mesh=new THREE.Mesh(
-    new THREE.OctahedronGeometry(.16,0),emerald
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  parent.add(mesh);
-
-  const glow=new THREE.PointLight(0x00ffb0,1.5,1.8);
-  glow.position.copy(mesh.position);
-  parent.add(glow);
-  return mesh;
-}
-
-// ENVIRONMENT
-
-const floorMat=material(0x111624,.35,.38);
-const floor=new THREE.Mesh(
-  new THREE.CircleGeometry(200,80),floorMat
-);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.08;
-floor.receiveShadow=true;
-scene.add(floor);
-
-const platform=new THREE.Group();
-scene.add(platform);
-
-const baseRing= new THREE.Mesh(
-  new THREE.CylinderGeometry(3.3,3.5,.18,8),
-  gold
-);
-baseRing.position.y=.04;
-baseRing.castShadow=true;
-baseRing.receiveShadow=true;
-platform.add(baseRing);
-
-const platformTop=new THREE.Mesh(
-  new THREE.CylinderGeometry(3.15,3.3,.12,8),
-  material(0x22253a,.45,.3)
-);
-platformTop.position.y=.16;
-platform.add(platformTop);
-
-// MAIN CHEST
-
-const chest=new THREE.Group();
-scene.add(chest);
-
-// Base body
-box(chest,0,.91,0,4,.95,2.5,wood);
-
-// Bottom dark border
-box(chest,0,.43,0,4.08,.12,2.58,gold);
-
-// Base gold rails
-for(const z of [-1.27,1.27]){
-  box(chest,0,.95,z,4.08,.13,.10,gold);
-  box(chest,0,1.36,z,4.08,.10,.10,gold);
-}
-
-for(const x of [-2.02,2.02]){
-  box(chest,x,.95,0,.10,.13,2.58,gold);
-  box(chest,x,1.36,0,.10,.10,2.58,gold);
-}
-
-// Front wooden panels
-for(let i=0;i<5;i++){
-  box(chest,-1.6+i*.8,.91,1.255,.69,.68,.025,woodLight);
-}
-
-// Decorative dark grooves
-for(let x of [-1.25,-.42,.42,1.25]){
-  box(chest,x,.92,1.29,.035,.65,.035,woodDark);
-}
-
-// Side details
-for(let side of [-1,1]){
-  for(let z of [-.8,0,.8]){
-    box(chest,side*2.025,.9,z,.035,.55,.42,woodDark);
-  }
-}
-
-// Metal corner plates
-for(let x of [-1.88,1.88]){
-  for(let z of [-1.18,1.18]){
-    box(chest,x,.91,z,.19,.88,.12,gold);
-    sphere(chest,x,.55,z,.055,brightGold);
-    sphere(chest,x,1.27,z,.055,brightGold);
-  }
-}
-
-// FRONT LOCK
-box(chest,0,.99,1.36,.64,.66,.17,gold);
-box(chest,0,1.01,1.465,.43,.45,.08,black);
-box(chest,0,1.01,1.51,.18,.25,.045,brightGold);
-sphere(chest,0,1.01,1.56,.08,emerald);
-
-// LID HINGE GROUP
-const lidPivot=new THREE.Group();
-lidPivot.position.set(0,1.42,-1.18);
-chest.add(lidPivot);
-
-// Lid wooden shell
-box(lidPivot,0,.45,1.18,4.08,.9,2.45,wood);
-
-// Top wooden panels
-for(let i=0;i<5;i++){
-  box(lidPivot,-1.6+i*.8,.91,1.18,.72,.045,2.28,woodLight);
-}
-
-// Lid upper gold border
-box(lidPivot,0,.89,1.18,4.15,.11,2.53,gold);
-
-for(let z of [0,2.36]){
-  box(lidPivot,0,.49,z,4.15,.14,.11,gold);
-}
-
-for(let x of [-2.02,2.02]){
-  box(lidPivot,x,.49,1.18,.12,.14,2.55,gold);
-}
-
-// Gold decoration on top
-for(let x of [-1.75,1.75]){
-  for(let z of [.12,2.23]){
-    sphere(lidPivot,x,.99,z,.095,brightGold);
-  }
-}
-
-gem(lidPivot,-1.25,.99,1.18);
-gem(lidPivot,1.25,.99,1.18);
-gem(lidPivot,0,.99,1.18);
-
-// HINGES AT BACK
-for(let x of [-1.4,1.4]){
-  const hinge=box(chest,x,1.48,-1.26,.38,.2,.2,gold);
-  hinge.rotation.x=.15;
-}
-
-// INSIDE CHEST
-const interior=new THREE.Group();
-lidPivot.add(interior);
-
-box(interior,0,.05,1.18,3.65,.12,2.15,black);
-
-// Interior lining
-box(interior,0,.13,1.18,3.45,.025,1.95,
-  material(0x6d401f,.15,.6,0x351000));
-
-// MAGIC LIGHT
-const magicLight=new THREE.PointLight(0xffb52f,0,9);
-magicLight.position.set(0,2,0);
-chest.add(magicLight);
-
-const innerGlow=new THREE.PointLight(0xffdf80,0,4);
-innerGlow.position.set(0,1.7,.4);
-chest.add(innerGlow);
-
-// Decorative floating treasure
-const treasure=new THREE.Group();
-scene.add(treasure);
-
-for(let i=0;i<9;i++){
-  const coin=new THREE.Mesh(
-    new THREE.CylinderGeometry(.19,.19,.045,24),
-    brightGold
-  );
-  coin.position.set(
-    (Math.random()-.5)*2,
-    1.65+Math.random()*.5,
-    (Math.random()-.5)*1.1
-  );
-  coin.rotation.x=Math.PI/2;
-  treasure.add(coin);
-}
-
-// Floating magical particles
-const particleCount=500;
-const particlePositions=new Float32Array(particleCount*3);
-const particleColors=new Float32Array(particleCount*3);
-
-for(let i=0;i<particleCount;i++){
-  particlePositions[i*3]=(Math.random()-.5)*12;
-  particlePositions[i*3+1]=Math.random()*7;
-  particlePositions[i*3+2]=(Math.random()-.5)*12;
-
-  particleColors[i*3]=1;
-  particleColors[i*3+1]=.65+Math.random()*.3;
-  particleColors[i*3+2]=.15+Math.random()*.5;
-}
-
-const particleGeo=new THREE.BufferGeometry();
-particleGeo.setAttribute(
-  'position',
-  new THREE.BufferAttribute(particlePositions,3)
-);
-particleGeo.setAttribute(
-  'color',
-  new THREE.BufferAttribute(particleColors,3)
-);
-
-const particleMat=new THREE.PointsMaterial({
-  size:.035,
-  vertexColors:true,
-  transparent:true,
-  opacity:.75,
-  blending:THREE.AdditiveBlending,
-  depthWrite:false
-});
-
-const particles=new THREE.Points(particleGeo,particleMat);
-scene.add(particles);
-
-// FIREWORKS
-const fireworkGroup=new THREE.Group();
-scene.add(fireworkGroup);
-
-let fireworks=[];
-let opened=false;
-let opening=false;
-let openingTime=0;
-
-function burst(){
-  const origin=new THREE.Vector3(
-    (Math.random()-.5)*10,
-    3+Math.random()*4,
-    (Math.random()-.5)*4
-  );
-
-  const colors=[0xffc65c,0x7cecff,0xc18aff,0xffffff];
-
-  const color=colors[Math.floor(Math.random()*colors.length)];
-
-  for(let i=0;i<65;i++){
-    const dir=new THREE.Vector3(
-      Math.random()-.5,
-      Math.random()-.5,
-      Math.random()-.5
-    ).normalize();
-
-    const speed=1.5+Math.random()*3;
-
-    const dot=new THREE.Mesh(
-      new THREE.SphereGeometry(.035,6,6),
-      new THREE.MeshBasicMaterial({color})
-    );
-
-    dot.position.copy(origin);
-    fireworkGroup.add(dot);
-
-    fireworks.push({
-      mesh:dot,
-      velocity:dir.multiplyScalar(speed),
-      life:1
-    });
-  }
-}
-
-// OPEN CHEST
-const button=document.getElementById('openBtn');
-
-button.addEventListener('click',()=>{
-  if(opened || opening)return;
-
-  opening=true;
-  openingTime=0;
-  button.textContent='UNLOCKING LEGENDARY TREASURE...';
-  button.disabled=true;
-  controls.autoRotate=false;
-});
-
-function finishOpening(){
-  opened=true;
-  opening=false;
-
-  document.getElementById('greeting').classList.add('show');
-  document.getElementById('hint').textContent=
-    'DRAG TO EXPLORE YOUR LEGENDARY TREASURE';
-
-  button.textContent='✦ TREASURE UNLOCKED ✦';
-
-  for(let i=0;i<9;i++){
-    setTimeout(burst,i*250);
-  }
-}
-
-// ANIMATION LOOP
-const clock=new THREE.Clock();
-
-function animate(){
-  requestAnimationFrame(animate);
-
-  const delta=Math.min(clock.getDelta(),.05);
-  const time=clock.elapsedTime;
-
-  controls.update();
-
-  particles.rotation.y+=delta*.012;
-
-  // Floating treasure
-  treasure.position.y=Math.sin(time*1.7)*.04;
-  treasure.rotation.y=Math.sin(time)*.04;
-
-  // Gentle chest floating
-  if(!opening && !opened){
-    chest.position.y=Math.sin(time*1.2)*.025;
-  }
-
-  // Chest opening animation
-  if(opening){
-    openingTime+=delta;
-
-    const progress=Math.min(openingTime/2.2,1);
-    const eased=1-Math.pow(1-progress,3);
-
-    lidPivot.rotation.x=-1.95*eased;
-
-    magicLight.intensity=100*eased;
-    innerGlow.intensity=35*eased;
-
-    if(progress>=1){
-      finishOpening();
+  <main class="card">
+    <div class="bar">
+      <div class="badges">
+        <span class="badge ok">3D Chest • 2027</span>
+        <span class="badge">Tap Sky For Crackers</span>
+      </div>
+      <button class="sound-btn" id="soundBtn" type="button">SFX: ON</button>
+    </div>
+
+    <section class="chest-stage" id="chestStage">
+      <button class="chest-btn" id="chestBtn" type="button" aria-label="Open 3D Loot Chest">
+        <div class="chest-shadow"></div>
+        <div class="chest-3d" id="chest3d">
+          <div class="loot-item gold"></div>
+          <div class="loot-item diamond"></div>
+          <div class="loot-item emerald"></div>
+
+          <div class="inner-light"></div>
+
+          <div class="lid-pivot">
+            <div class="face lid-top"></div>
+            <div class="face lid-side"></div>
+            <div class="face lid-front">
+              <div class="iron-v l"></div>
+              <div class="iron-v r"></div>
+            </div>
+          </div>
+
+          <div class="face base-side"></div>
+          <div class="face base-front">
+            <div class="iron-v l"></div>
+            <div class="iron-v r"></div>
+            <div class="lock-3d"></div>
+          </div>
+        </div>
+      </button>
+
+      <p class="hint">Tap the 3D chest to unlock your 2027 greeting</p>
+      <div class="xp-wrap"><div class="xp-fill" id="xpFill"></div></div>
+    </section>
+
+    <section class="greeting" id="greeting">
+      <h1>Happy New Year 2027!</h1>
+      <p class="by">From Harsh Gupta</p>
+      <div class="wish">
+        Fresh chunk, clean spawn, zero lag. Wishing you big strength, sharp focus, loyal friends, and nonstop wins in 2027.
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="megaBtn" type="button">Launch Mega Crackers</button>
+        <button class="btn" id="showerBtn" type="button">Sky Shower</button>
+        <button class="btn" id="lockBtn" type="button">Lock Chest</button>
+        <button class="btn celebrate" id="celebrateBtn" type="button">Celebrate 2027 Finale</button>
+      </div>
+
+      <div class="social">
+        <p>Find me on Instagram</p>
+        <div class="social-row">
+          <a
+            class="ig-link"
+            href="https://www.instagram.com/unknown25022010/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @UNKNOWN25022010
+          </a>
+          <button class="copy-btn" id="copyBtn" type="button">Copy ID</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+    const chestBtn = document.getElementById("chestBtn");
+    const chest3d = document.getElementById("chest3d");
+    const chestStage = document.getElementById("chestStage");
+    const greeting = document.getElementById("greeting");
+    const xpFill = document.getElementById("xpFill");
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toastText");
+    const soundBtn = document.getElementById("soundBtn");
+    const megaBtn = document.getElementById("megaBtn");
+    const showerBtn = document.getElementById("showerBtn");
+    const lockBtn = document.getElementById("lockBtn");
+    const celebrateBtn = document.getElementById("celebrateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const palettes = [
+      ["#fef08a", "#f59e0b", "#fb7185"],
+      ["#38bdf8", "#818cf8", "#e0f2fe"],
+      ["#4ade80", "#fde047", "#22c55e"],
+      ["#f472b6", "#c084fc", "#fb923c"]
+    ];
+
+    let stars = [];
+    let clouds = [];
+    let rockets = [];
+    let sparks = [];
+    let flashes = [];
+    let soundOn = true;
+    let audioCtx = null;
+    let toastTimer = null;
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+
+        if (type === "launch") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.25);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+          return;
+        }
+
+        const bufferSize = audioCtx.sampleRate * 0.22;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(type === "finale" ? 1400 : 950, now);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(type === "finale" ? 0.14 : 0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+      } catch {}
     }
-  }
 
-  if(opened){
-    magicLight.intensity=90+Math.sin(time*4)*12;
-    innerGlow.intensity=30+Math.sin(time*3)*5;
-    treasure.visible=true;
-  }
-
-  // Fireworks update
-  for(let i=fireworks.length-1;i>=0;i--){
-    const p=fireworks[i];
-
-    p.mesh.position.addScaledVector(p.velocity,delta);
-    p.velocity.y-=2*delta;
-    p.life-=delta*.65;
-
-    p.mesh.material.opacity=Math.max(0,p.life);
-
-    if(p.life<=0){
-      fireworkGroup.remove(p.mesh);
-      p.mesh.geometry.dispose();
-      p.mesh.material.dispose();
-      fireworks.splice(i,1);
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
-  }
 
-  if(opened && Math.random()<.035){
-    burst();
-  }
+    function triggerQuake() {
+      document.body.classList.remove("quake");
+      void document.body.offsetWidth;
+      document.body.classList.add("quake");
+    }
 
-  renderer.render(scene,camera);
-}
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * (canvas.height * 0.72),
+        size: Math.random() < 0.28 ? 3 : 2,
+        phase: Math.random() * Math.PI * 2
+      }));
+      clouds = Array.from({ length: 4 }, (_, i) => ({
+        x: i * 240 + Math.random() * 120,
+        y: 62 + i * 42,
+        w: 115 + Math.random() * 65,
+        speed: 0.18 + Math.random() * 0.14
+      }));
+    }
 
-animate();
+    function launchRocket(tx, ty, finale = false) {
+      playTone("launch");
+      const startX = canvas.width * (0.14 + Math.random() * 0.72);
+      const startY = canvas.height - 46;
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx: ((tx ?? canvas.width * (0.16 + Math.random() * 0.68)) - startX) * 0.045,
+        vy: -11.5 - Math.random() * 3.5,
+        ty: ty ?? canvas.height * (0.14 + Math.random() * 0.28),
+        pal,
+        finale,
+        trail: []
+      });
+    }
 
-// RESPONSIVE
-function resize(){
-  camera.aspect=window.innerWidth/window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-}
+    function explode(x, y, pal, finale = false) {
+      playTone(finale ? "finale" : "pop");
+      if (finale) triggerQuake();
 
-window.addEventListener('resize',resize);
-
-</script>
-</body>
-</html>
+      flashes.push({ x, 
