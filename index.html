@@ -6,140 +6,186 @@
 <title>Happy New Year 2027 | Harsh</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  min-height:100vh;
-  overflow-x:hidden;
-  font-family:Georgia,serif;
-  color:#fff;
-  text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 45%,#26315c 0%,#10142c 48%,#050711 100%);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.stars{
-  position:fixed;inset:0;pointer-events:none;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%,#fff,transparent),
-    radial-gradient(2px 2px at 70% 20%,#fff,transparent),
-    radial-gradient(2px 2px at 40% 80%,#fff,transparent),
-    radial-gradient(2px 2px at 85% 70%,#fff,transparent);
-  background-size:180px 180px;
-  opacity:.6;
+
+body {
+    overflow: hidden;
+    background: #05020e;
+    font-family: 'Trebuchet MS', sans-serif;
+    color: white;
 }
-main{position:relative;z-index:1;padding:35px 14px 55px}
-.tag{
-  color:#f6d77a;letter-spacing:5px;font:12px Arial;
-  margin-bottom:18px;
+
+#scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    touch-action: none;
 }
-h1{
-  font-size:clamp(36px,8vw,70px);
-  line-height:1.05;
-  color:#ffe6a0;
-  text-shadow:0 0 18px #ffb52e,0 0 45px #e58a22;
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
 }
-.subtitle{
-  margin-top:13px;color:#c7cce9;
-  font:13px Arial;letter-spacing:3px;
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 15px 30px;
+    pointer-events: none;
 }
-.stage{
-  width:min(100%,720px);
-  height:420px;
-  margin:15px auto 0;
-  position:relative;
-  border-radius:24px;
-  background:radial-gradient(ellipse,#38416c55,transparent 68%);
-  overflow:hidden;
+
+.heading {
+    text-align: center;
+    text-shadow: 0 0 20px #a855f7;
 }
-#scene{width:100%;height:100%;display:block;touch-action:none}
-.fallback-msg{
-  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-  padding:20px;color:#ffd77e;font:14px/1.6 Arial;background:#090d1f99;
+
+.heading h1 {
+    font-size: clamp(27px, 6vw, 55px);
+    letter-spacing: 5px;
+    color: #ffe8a3;
 }
-.glow{
-  position:absolute;left:50%;bottom:35px;
-  width:260px;height:50px;transform:translateX(-50%);
-  background:#ffb72c;filter:blur(45px);opacity:.35;
-  pointer-events:none;
+
+.heading p {
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #d8aaff;
 }
-button{
-  border:1px solid #ffe09a;
-  border-radius:50px;
-  padding:16px 30px;
-  margin:12px 7px;
-  color:#241407;
-  font-weight:bold;
-  letter-spacing:1px;
-  background:linear-gradient(135deg,#fff0ae,#d99a31,#fff0ae);
-  box-shadow:0 0 25px #e6a73566;
-  cursor:pointer;
-  font-size:13px;
+
+.bottom {
+    text-align: center;
+    pointer-events: auto;
 }
-button:active{transform:scale(.96)}
-#message{
-  max-width:560px;margin:24px auto 0;
-  padding:0 12px;opacity:0;
-  transform:translateY(15px);
-  transition:1s;
+
+#celebrate {
+    border: 1px solid #ffdc82;
+    background: linear-gradient(135deg, #f5b52e, #a94c09);
+    color: white;
+    padding: 16px 38px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #eaa32c88;
+    transition: .3s;
 }
-#message.show{opacity:1;transform:translateY(0)}
-#message h2{
-  color:#ffe39b;font-size:clamp(25px,5vw,38px);
-  margin-bottom:12px;
+
+#celebrate:active {
+    transform: scale(.94);
 }
-#message p{
-  color:#d9def5;font:15px/1.8 Arial;
+
+#celebrate:hover {
+    box-shadow: 0 0 40px #ffc44c;
 }
-#celebrate{
-  display:none;
-  background:linear-gradient(135deg,#fff4bb,#ffbd36,#fff0a1);
+
+#message {
+    margin-top: 18px;
+    font-size: 15px;
+    color: #ffe4a0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .8s;
+    text-shadow: 0 0 15px gold;
 }
-footer{
-  margin-top:45px;color:#aab0d1;
-  font:12px Arial;letter-spacing:1px;
+
+#message.show {
+    opacity: 1;
+    transform: translateY(0);
 }
-footer a{color:#ffd77e;text-decoration:none}
-@media(max-width:600px){
-  main{padding-top:30px}
-  .stage{height:350px}
-  button{padding:14px 22px}
+
+.credit {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #bca9d8;
+}
+
+.credit a {
+    color: #e5b6ff;
+    text-decoration: none;
+}
+
+.hint {
+    font-size: 11px;
+    color: #b9a5d5;
+    margin-top: 8px;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    background: #05020e;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: gold;
+    transition: opacity .7s;
+}
+
+@media(max-width:600px) {
+    .overlay {
+        padding-top: 30px;
+        padding-bottom: 25px;
+    }
+
+    .heading h1 {
+        letter-spacing: 3px;
+    }
+
+    #celebrate {
+        padding: 14px 30px;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="stars"></div>
 
-<main>
-  <div class="tag">✦ HARSH'S KINGDOM ✦</div>
-  <h1>HAPPY NEW<br>YEAR 2027</h1>
-  <div class="subtitle">A NEW YEAR • A NEW LEGEND</div>
+<div id="loading">SUMMONING THE LEGENDARY CHEST...</div>
 
-  <div class="stage">
-    <div class="glow"></div>
-    <canvas id="scene"></canvas>
-    <div class="fallback-msg" id="fallbackMsg">3D WebGL could not load on this browser. Try refreshing or opening in Chrome/Safari.</div>
-  </div>
+<div id="scene"></div>
+<canvas id="fireworks"></canvas>
 
-  <button id="openBtn">🔐 OPEN LEGENDARY TREASURE</button>
+<div class="overlay">
 
-  <section id="message">
-    <h2>✨ Welcome to 2027 ✨</h2>
-    <p>
-      A new chapter begins.<br>
-      May this year bring new adventures, unforgettable memories
-      and countless reasons to celebrate.<br><br>
-      <strong style="color:#ffe39b">WISHING YOU A LEGENDARY NEW YEAR!</strong>
-    </p>
-    <button id="celebrate">🎆 CELEBRATE 🎆</button>
-  </section>
+    <div class="heading">
+        <h1>HAPPY NEW YEAR</h1>
+        <p>✦ WELCOME TO 2027 ✦</p>
+    </div>
 
-  <footer>
-    CRAFTED WITH ✦ BY HARSH<br><br>
-    <a href="https://www.instagram.com/UNKNOWN25022010/" target="_blank" rel="noopener noreferrer">
-      INSTAGRAM @UNKNOWN25022010
-    </a>
-  </footer>
-</main>
+    <div class="bottom">
+        <button id="celebrate">✦ CELEBRATE ✦</button>
+        <div id="message">
+            May 2027 bring endless happiness and success!
+        </div>
+
+        <div class="credit">
+            Created by <b>HARSH</b><br>
+            <a href="https://instagram.com/UNKNOWN25022010"
+               target="_blank" rel="noopener">
+               Instagram @UNKNOWN25022010
+            </a>
+        </div>
+
+        <div class="hint">TAP CHEST TO OPEN • DRAG TO ORBIT</div>
+    </div>
+
+</div>
 
 <script type="importmap">
 {
@@ -154,234 +200,463 @@ footer a{color:#ffd77e;text-decoration:none}
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const canvas = document.getElementById('scene');
-const holder = document.querySelector('.stage');
-const fallbackMsg = document.getElementById('fallbackMsg');
+const loadingEl = document.getElementById('loading');
+const sceneHolder = document.getElementById('scene');
+
+function hideLoading() {
+    if (!loadingEl || !loadingEl.parentNode) return;
+    loadingEl.style.opacity = '0';
+    setTimeout(() => loadingEl.remove(), 650);
+}
 
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-} catch {
-  fallbackMsg.style.display = 'flex';
-  throw new Error('WebGL init failed');
+    renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false
+    });
+} catch (err) {
+    if (loadingEl) {
+        loadingEl.textContent = '3D WebGL could not start on this device. Try refreshing or using Chrome/Safari.';
+    }
+    throw err;
 }
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x10142c, 14, 30);
+scene.background = new THREE.Color(0x080313);
+scene.fog = new THREE.FogExp2(0x080313, 0.035);
 
 const camera = new THREE.PerspectiveCamera(
-  40,
-  Math.max(holder.clientWidth, 1) / Math.max(holder.clientHeight, 1),
-  0.1,
-  100
+    42,
+    window.innerWidth / Math.max(window.innerHeight, 1),
+    0.1,
+    100
 );
-camera.position.set(5.2, 3.8, 7.6);
+camera.position.set(6, 4.5, 8);
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setSize(holder.clientWidth, holder.clientHeight, false);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.35;
 
-const controls = new OrbitControls(camera, canvas);
+sceneHolder.appendChild(renderer.domElement);
+
+// CAMERA CONTROLS
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+controls.dampingFactor = 0.055;
 controls.enablePan = false;
-controls.minDistance = 4.5;
-controls.maxDistance = 12;
-controls.maxPolarAngle = Math.PI / 2;
-controls.target.set(0, 1.05, 0);
+controls.minDistance = 5.5;
+controls.maxDistance = 13;
+controls.maxPolarAngle = Math.PI / 2.05;
+controls.target.set(0, 1.3, 0);
 
-scene.add(new THREE.HemisphereLight(0xb8caff, 0x38200b, 2.1));
+// LIGHTING
+scene.add(new THREE.AmbientLight(0x9d75ca, 1.1));
 
-const keyLight = new THREE.DirectionalLight(0xffd58a, 3.5);
-keyLight.position.set(4, 7, 5);
-keyLight.castShadow = true;
-scene.add(keyLight);
+const mainLight = new THREE.DirectionalLight(0xffdca0, 3.5);
+mainLight.position.set(-4, 8, 6);
+mainLight.castShadow = true;
+mainLight.shadow.mapSize.set(2048, 2048);
+scene.add(mainLight);
 
-const blueLight = new THREE.PointLight(0x426bff, 35, 14);
-blueLight.position.set(-4, 3, 2);
-scene.add(blueLight);
+const purpleLight = new THREE.PointLight(0x9b24ff, 35, 12);
+purpleLight.position.set(0, 3, -2);
+scene.add(purpleLight);
 
-const goldLight = new THREE.PointLight(0xffa51f, 45, 12);
-goldLight.position.set(2, 2.2, 3);
+const goldLight = new THREE.PointLight(0xffae26, 30, 10);
+goldLight.position.set(0, 2, 3);
 scene.add(goldLight);
 
-const mat = (color, metalness = 0, roughness = 0.6, emissive = 0x000000) =>
-  new THREE.MeshStandardMaterial({ color, metalness, roughness, emissive, emissiveIntensity: 0.5 });
-
-const wood = mat(0x70401e, 0, 0.8);
-const woodDark = mat(0x3c2114, 0, 0.85);
-const gold = mat(0xffbd36, 0.8, 0.25, 0x5b3100);
-const goldLightMat = mat(0xffe08a, 0.7, 0.2, 0x7a4b05);
-const emerald = mat(0x00e5a0, 0.45, 0.18, 0x007a4b);
-const crystal = mat(0x35bfff, 0.4, 0.15, 0x0755bb);
-
-function box(parent, x, y, z, w, h, d, material) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-  mesh.position.set(x, y, z);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-  return mesh;
-}
-
-const platform = box(scene, 0, -0.15, 0, 5.5, 0.25, 4.3, mat(0x202746, 0.35, 0.45));
-platform.position.y = -0.15;
-
-const chest = new THREE.Group();
-scene.add(chest);
-box(chest, 0, 0.72, 0, 3.5, 1.35, 2.25, wood);
-
-for (let i = -2; i <= 2; i++) {
-  box(chest, i * 0.66, 0.72, 1.132, 0.58, 1.22, 0.035, woodDark);
-  box(chest, i * 0.66, 0.72, -1.132, 0.58, 1.22, 0.035, woodDark);
-}
-for (let i = -1; i <= 1; i++) {
-  box(chest, 1.76, 0.72, i * 0.65, 0.035, 1.2, 0.58, woodDark);
-  box(chest, -1.76, 0.72, i * 0.65, 0.035, 1.2, 0.58, woodDark);
-}
-for (const x of [-1.65, 1.65]) box(chest, x, 0.72, 0, 0.16, 1.48, 2.42, gold);
-for (const z of [-1.12, 1.12]) box(chest, 0, 0.72, z, 3.55, 1.48, 0.14, gold);
-
-for (const y of [0.08, 1.37]) {
-  box(chest, 0, y, 1.19, 3.65, 0.13, 0.13, goldLightMat);
-  box(chest, 0, y, -1.19, 3.65, 0.13, 0.13, goldLightMat);
-  box(chest, 1.82, y, 0, 0.13, 0.13, 2.4, goldLightMat);
-  box(chest, -1.82, y, 0, 0.13, 0.13, 2.4, goldLightMat);
-}
-
-const hinge = new THREE.Group();
-hinge.position.set(0, 1.4, -1.08);
-chest.add(hinge);
-
-box(hinge, 0, 0.36, 1.08, 3.5, 0.72, 2.25, wood);
-box(hinge, 0, 0.36, 1.08, 3.62, 0.76, 0.13, gold);
-box(hinge, 0, 0.36, 2.18, 3.62, 0.76, 0.13, gold);
-box(hinge, -1.73, 0.36, 1.08, 0.13, 0.76, 2.3, gold);
-box(hinge, 1.73, 0.36, 1.08, 0.13, 0.76, 2.3, gold);
-for (let i = -2; i <= 2; i++) box(hinge, i * 0.66, 0.36, 2.22, 0.58, 0.65, 0.035, woodDark);
-
-box(hinge, 0, 0.75, 1.08, 2.6, 0.08, 1.45, goldLightMat);
-box(hinge, 0, 0.82, 1.08, 2.25, 0.06, 1.15, woodDark);
-
-function gem(parent, x, y, z, size, material) {
-  const g = new THREE.Mesh(new THREE.OctahedronGeometry(size, 0), material);
-  g.position.set(x, y, z);
-  g.castShadow = true;
-  parent.add(g);
-}
-gem(hinge, 0, 0.93, 1.08, 0.28, emerald);
-gem(hinge, -1.15, 0.87, 1.08, 0.16, crystal);
-gem(hinge, 1.15, 0.87, 1.08, 0.16, crystal);
-
-box(chest, 0, 0.75, 1.31, 0.48, 0.65, 0.2, goldLightMat);
-box(chest, 0, 0.77, 1.43, 0.23, 0.36, 0.08, woodDark);
-gem(chest, 0, 0.79, 1.51, 0.13, emerald);
-for (const x of [-0.34, 0.34]) box(chest, x, 0.75, 1.3, 0.08, 0.78, 0.12, gold);
-for (const x of [-1.2, 1.2]) box(chest, x, 1.42, -1.1, 0.3, 0.22, 0.18, gold);
-
-const treasure = new THREE.Group();
-chest.add(treasure);
-const coinMat = mat(0xffd54a, 0.8, 0.2);
-for (let i = 0; i < 18; i++) {
-  const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.045, 12), coinMat);
-  coin.rotation.x = Math.PI / 2;
-  coin.position.set((Math.random() - 0.5) * 2.3, 0.35 + Math.random() * 0.18, (Math.random() - 0.5) * 1.2);
-  treasure.add(coin);
-}
-gem(treasure, -0.55, 0.55, 0.2, 0.23, emerald);
-gem(treasure, 0.55, 0.55, 0.1, 0.2, crystal);
-
-const dust = [];
-for (let i = 0; i < 90; i++) {
-  const p = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffd56b }));
-  p.position.set((Math.random() - 0.5) * 8, Math.random() * 5, (Math.random() - 0.5) * 6);
-  scene.add(p);
-  dust.push(p);
-}
-
-let opened = false;
-let opening = 0;
-let fireworks = [];
-const clock = new THREE.Clock();
-
-document.getElementById('openBtn').addEventListener('click', () => {
-  if (opened) return;
-  opened = true;
-  document.getElementById('openBtn').textContent = '✨ TREASURE UNLOCKED';
-  document.getElementById('message').classList.add('show');
-  document.getElementById('celebrate').style.display = 'inline-block';
+// MATERIALS
+const wood = new THREE.MeshStandardMaterial({ color: 0x673516, roughness: 0.48 });
+const darkWood = new THREE.MeshStandardMaterial({ color: 0x32160d, roughness: 0.55 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xffc344, metalness: 0.85, roughness: 0.22 });
+const darkGold = new THREE.MeshStandardMaterial({ color: 0x8c5412, metalness: 0.8, roughness: 0.3 });
+const emerald = new THREE.MeshStandardMaterial({
+    color: 0x00ff9d, metalness: 0.55, roughness: 0.12, emissive: 0x007b42, emissiveIntensity: 1
+});
+const diamond = new THREE.MeshStandardMaterial({
+    color: 0x63eaff, metalness: 0.35, roughness: 0.12, emissive: 0x0088bb, emissiveIntensity: 1.2
 });
 
-function createFirework() {
-  const x = (Math.random() - 0.5) * 9;
-  const y = 2.2 + Math.random() * 2.8;
-  const z = (Math.random() - 0.5) * 3;
-  const color = new THREE.Color().setHSL(Math.random(), 1, 0.62);
+function addBox(parent, x, y, z, w, h, d, material) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+}
 
-  for (let i = 0; i < 65; i++) {
-    const particle = new THREE.Mesh(new THREE.SphereGeometry(0.04, 5, 5), new THREE.MeshBasicMaterial({ color }));
-    particle.position.set(x, y, z);
-    const direction = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5)
-      .normalize()
-      .multiplyScalar(0.06 + Math.random() * 0.13);
-    scene.add(particle);
-    fireworks.push({ mesh: particle, velocity: direction, life: 1 });
-  }
+function addGem(parent, x, y, z, material, size = 0.15) {
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(size, 0), material);
+    gem.position.set(x, y, z);
+    gem.rotation.y = Math.PI / 4;
+    gem.castShadow = true;
+    parent.add(gem);
+    return gem;
+}
+
+// GROUND
+const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(200, 64),
+    new THREE.MeshStandardMaterial({ color: 0x10091d, roughness: 0.8, metalness: 0.2 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.12;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// MAGICAL PLATFORM
+const platform = new THREE.Group();
+scene.add(platform);
+
+const platformBase = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.1, 0.24, 8), darkGold);
+platformBase.position.y = 0;
+platformBase.castShadow = true;
+platformBase.receiveShadow = true;
+platform.add(platformBase);
+
+const platformTop = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.75, 2.75, 0.08, 8),
+    new THREE.MeshStandardMaterial({ color: 0x25103e, metalness: 0.75, roughness: 0.25, emissive: 0x260044 })
+);
+platformTop.position.y = 0.15;
+platform.add(platformTop);
+
+// CHEST BODY
+const chest = new THREE.Group();
+scene.add(chest);
+
+const W = 3.4;
+const D = 2.3;
+const H = 1.65;
+
+const body = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), wood);
+body.position.y = 0.98;
+body.castShadow = true;
+body.receiveShadow = true;
+chest.add(body);
+
+for (let i = 0; i < 7; i++) {
+    const x = -1.35 + i * 0.45;
+    addBox(chest, x, 0.98, 1.165, 0.40, 1.52, 0.035, i % 2 === 0 ? wood : darkWood);
+}
+
+addBox(chest, 0, 0.18, 0, 3.55, 0.16, 2.42, darkGold);
+addBox(chest, 0, 0.27, 0, 3.48, 0.07, 2.35, gold);
+
+for (const x of [-1.65, 1.65]) {
+    for (const z of [-1.08, 1.08]) {
+        addBox(chest, x, 0.98, z, 0.16, 1.48, 0.15, gold);
+    }
+}
+
+for (const x of [-1.25, 1.25]) {
+    addBox(chest, x, 0.98, 1.19, 0.12, 1.5, 0.08, gold);
+}
+
+// CENTER GOLDEN LOCK
+addBox(chest, 0, 1.02, 1.23, 0.48, 0.72, 0.18, gold);
+addBox(chest, 0, 1.06, 1.34, 0.27, 0.40, 0.08, darkGold);
+
+const lockGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), emerald);
+lockGem.position.set(0, 1.12, 1.44);
+lockGem.castShadow = true;
+chest.add(lockGem);
+
+addBox(chest, 0, 0.83, 1.39, 0.09, 0.15, 0.05, gold);
+
+for (const x of [-1.45, -0.95, 0.95, 1.45]) {
+    addGem(chest, x, 1.55, 1.25, emerald, 0.09);
+}
+for (const x of [-1.45, 1.45]) {
+    addGem(chest, x, 0.47, 1.26, diamond, 0.10);
+}
+for (const z of [-0.7, 0, 0.7]) {
+    addGem(chest, 1.73, 1.0, z, diamond, 0.10);
+    addGem(chest, -1.73, 1.0, z, emerald, 0.10);
+}
+
+// LID PIVOTED AT BACK HINGE (z = -D / 2) SO IT OPENS UPWARD REALISTICALLY
+const lid = new THREE.Group();
+chest.add(lid);
+lid.position.set(0, 1.81, -D / 2);
+
+const lidShape = new THREE.Shape();
+lidShape.moveTo(-W / 2, 0);
+lidShape.lineTo(W / 2, 0);
+lidShape.lineTo(W / 2, 0.38);
+lidShape.quadraticCurveTo(W / 2, 0.72, 0, 0.76);
+lidShape.quadraticCurveTo(-W / 2, 0.72, -W / 2, 0.38);
+lidShape.close();
+
+const lidGeometry = new THREE.ExtrudeGeometry(lidShape, {
+    depth: D,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    steps: 1,
+    bevelSize: 0.045,
+    bevelThickness: 0.045,
+    curveSegments: 8
+});
+
+const lidMesh = new THREE.Mesh(lidGeometry, wood);
+lidMesh.castShadow = true;
+lidMesh.receiveShadow = true;
+lid.add(lidMesh);
+
+addBox(lid, 0, 0.04, 0.03, W + 0.10, 0.13, 0.10, gold);
+addBox(lid, 0, 0.04, D - 0.03, W + 0.10, 0.13, 0.10, gold);
+
+for (const x of [-1.65, 1.65]) {
+    addBox(lid, x, 0.35, D / 2, 0.12, 0.62, 0.12, gold);
+}
+
+for (const x of [-1.05, 0, 1.05]) {
+    addGem(lid, x, 0.67, D / 2, x === 0 ? diamond : emerald, x === 0 ? 0.19 : 0.13);
+}
+
+addBox(lid, 0, 0.22, D + 0.05, 3.1, 0.10, 0.12, gold);
+
+for (const x of [-1.25, 1.25]) {
+    addBox(chest, x, 1.72, -1.16, 0.20, 0.38, 0.12, gold);
+}
+
+const treasureLight = new THREE.PointLight(0xffc44b, 0, 9);
+treasureLight.position.set(0, 2.7, 0);
+chest.add(treasureLight);
+
+// TREASURE CRYSTALS INSIDE
+const treasure = new THREE.Group();
+chest.add(treasure);
+
+for (let i = 0; i < 22; i++) {
+    const gemPiece = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.12 + Math.random() * 0.10),
+        i % 2 === 0 ? gold : diamond
+    );
+    gemPiece.position.set(
+        (Math.random() - 0.5) * 2.5,
+        1.7 + Math.random() * 0.35,
+        (Math.random() - 0.5) * 1.5
+    );
+    gemPiece.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+    treasure.add(gemPiece);
+}
+
+// FLOATING MAGICAL PARTICLES
+const particleCount = 450;
+const particlePositions = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount; i++) {
+    particlePositions[i * 3] = (Math.random() - 0.5) * 9;
+    particlePositions[i * 3 + 1] = Math.random() * 7;
+    particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 9;
+}
+
+const particleGeometry = new THREE.BufferGeometry();
+particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+
+const magicalParticles = new THREE.Points(
+    particleGeometry,
+    new THREE.PointsMaterial({
+        color: 0xffd875,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending
+    })
+);
+scene.add(magicalParticles);
+
+// STAR BACKGROUND
+const starsGeometry = new THREE.BufferGeometry();
+const starsPositions = [];
+for (let i = 0; i < 1200; i++) {
+    starsPositions.push((Math.random() - 0.5) * 65, Math.random() * 30, (Math.random() - 0.5) * 65);
+}
+starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsPositions, 3));
+scene.add(new THREE.Points(starsGeometry, new THREE.PointsMaterial({ color: 0xc9aaff, size: 0.07 })));
+
+// FIREWORKS CANVAS
+const fwCanvas = document.getElementById('fireworks');
+const ctx = fwCanvas.getContext('2d');
+let fireworks = [];
+let rockets = [];
+
+function resizeFireworks() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    fwCanvas.width = window.innerWidth * ratio;
+    fwCanvas.height = window.innerHeight * ratio;
+    fwCanvas.style.width = window.innerWidth + 'px';
+    fwCanvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+resizeFireworks();
+
+function explode(x, y) {
+    const colors = ['#ffd700', '#ff4fa3', '#64eaff', '#b76cff', '#ffffff', '#ff8b35'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = 72;
+
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+        fireworks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            size: Math.random() * 2.5 + 1,
+            color
+        });
+    }
+}
+
+function launchRocket() {
+    rockets.push({
+        x: Math.random() * window.innerWidth,
+        y: window.innerHeight + 10,
+        target: Math.random() * window.innerHeight * 0.45 + 50,
+        speed: Math.random() * 5 + 8
+    });
+}
+
+function animateFireworks() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y -= r.speed;
+        ctx.fillStyle = '#ffd76a';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (r.y <= r.target) {
+            explode(r.x, r.y);
+            rockets.splice(i, 1);
+        }
+    }
+
+    for (let i = fireworks.length - 1; i >= 0; i--) {
+        const p = fireworks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.vy += 0.045;
+        p.alpha -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) fireworks.splice(i, 1);
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+// CELEBRATION & MOBILE-FRIENDLY CHEST TOGGLE
+let isOpen = false;
+let animationProgress = 0;
+let celebrationRunning = false;
+
+function runFinaleBursts(waves = 10) {
+    if (celebrationRunning) {
+        for (let i = 0; i < 4; i++) setTimeout(launchRocket, i * 160);
+        return;
+    }
+    celebrationRunning = true;
+    let launched = 0;
+    const interval = setInterval(() => {
+        launchRocket();
+        if (launched % 2 === 0) launchRocket();
+        launched++;
+        if (launched >= waves) {
+            clearInterval(interval);
+            celebrationRunning = false;
+        }
+    }, 360);
 }
 
 document.getElementById('celebrate').addEventListener('click', () => {
-  document.getElementById('celebrate').textContent = '🎉 MORE CRACKERS 2027 🎉';
-  for (let i = 0; i < 7; i++) setTimeout(createFirework, i * 320);
+    isOpen = true;
+    document.getElementById('message').classList.add('show');
+    runFinaleBursts(10);
 });
 
-function resize() {
-  const w = Math.max(holder.clientWidth, 1);
-  const h = Math.max(holder.clientHeight, 1);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w, h, false);
-}
-window.addEventListener('resize', resize);
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+renderer.domElement.addEventListener('pointerup', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(chest.children, true);
+    if (hits.length > 0) {
+        isOpen = !isOpen;
+        if (isOpen) {
+            document.getElementById('message').classList.add('show');
+            runFinaleBursts(4);
+        }
+    }
+});
+
+// ANIMATION LOOP
+const clock = new THREE.Clock();
+let firstFrameDone = false;
 
 function animate() {
-  requestAnimationFrame(animate);
-  const t = clock.getElapsedTime();
+    requestAnimationFrame(animate);
+    const time = clock.getElapsedTime();
 
-  if (opened) {
-    opening = Math.min(opening + 0.025, 1);
-    hinge.rotation.x = -1.75 * opening;
-    treasure.position.y = Math.sin((opening * Math.PI) / 2) * 0.35;
-    goldLight.intensity = 45 + Math.sin(t * 5) * 10;
-  }
+    const targetRotation = isOpen ? -1.25 : 0;
+    animationProgress += (targetRotation - animationProgress) * 0.075;
+    lid.rotation.x = animationProgress;
 
-  chest.position.y = Math.sin(t * 1.5) * 0.035;
-  chest.rotation.y = Math.sin(t * 0.4) * 0.08;
+    treasureLight.intensity = isOpen ? 35 + Math.sin(time * 4) * 8 : 0;
+    purpleLight.intensity = 30 + Math.sin(time * 2) * 7;
 
-  dust.forEach((p, i) => {
-    p.position.y += 0.003 + Math.sin(t + i) * 0.001;
-    if (p.position.y > 5) p.position.y = 0;
-  });
+    magicalParticles.rotation.y = time * 0.025;
 
-  fireworks = fireworks.filter((f) => {
-    f.mesh.position.add(f.velocity);
-    f.velocity.y -= 0.0018;
-    f.life -= 0.012;
-    f.mesh.scale.setScalar(Math.max(0, f.life));
-    if (f.life <= 0) {
-      scene.remove(f.mesh);
-      f.mesh.geometry.dispose();
-      f.mesh.material.dispose();
-      return false;
+    treasure.children.forEach((gemPiece, i) => {
+        gemPiece.rotation.y += 0.012;
+        gemPiece.position.y = 1.7 + Math.sin(time * 2 + i) * 0.07;
+    });
+
+    chest.position.y = Math.sin(time * 1.3) * 0.035;
+    platform.rotation.y = Math.sin(time * 0.2) * 0.025;
+
+    controls.update();
+    renderer.render(scene, camera);
+
+    if (!firstFrameDone) {
+        firstFrameDone = true;
+        setTimeout(hideLoading, 350);
     }
-    return true;
-  });
-
-  controls.update();
-  renderer.render(scene, camera);
 }
 animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+    resizeFireworks();
+});
 </script>
+
 </body>
 </html>
